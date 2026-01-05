@@ -23,7 +23,28 @@
   const humanMove = 'Tesoura'  
   compareMoves (humanMove)
     ">Tesoura</button>
+
+  <button onclick="resetScore()">Reset de Placar</button>
   <script>
+
+    let score = JSON.parse(localStorage.getItem('score'))||{
+        wins: 0,
+        loses: 0,
+        ties: 0
+      };
+    
+    console.log(score);
+
+    /*if (!score){
+
+      score = {
+        wins: 0,
+        loses: 0,
+        ties: 0
+      }
+
+    }*/
+
     function pickComputerMove() {
 
       const randomNumber = Math.random();
@@ -41,54 +62,73 @@
 
     function compareMoves(human) {
 
+
+
       const computerMove = pickComputerMove();
 
       if (computerMove === 'Pedra' && human === 'Pedra') {
 
-        result = `Empate você escolheu ${human} e o computador escolheu ${computerMove}`;
+        score.ties += 1;
+        result = `Empate você escolheu ${human} e o computador escolheu ${computerMove}.
+Placar Vitorias: ${score.wins}, Empates: ${score.ties}, Derrotas: ${score.loses}`;
 
       } else if (computerMove === 'Pedra' && human === 'Tesoura') {
-
-        result = `Perdeu você escolheu ${human} e o computador escolheu ${computerMove}`;
+        score.loses += 1;
+        result = `Perdeu você escolheu ${human} e o computador escolheu ${computerMove}
+Placar Vitorias: ${score.wins}, Empates: ${score.ties}, Derrotas: ${score.loses}`;
 
       } else if (computerMove === 'Pedra' && human === 'Papel') {
-
-        result = `Ganhou você escolheu ${human} e o computador escolheu ${computerMove}`;
+        score.wins += 1;
+        result = `Ganhou você escolheu ${human} e o computador escolheu ${computerMove}
+Placar Vitorias: ${score.wins}, Empates: ${score.ties}, Derrotas: ${score.loses}`;
         ///////////////////////////////////////////////////////////////////////////////////////////////
 
 
       } else if (computerMove === 'Tesoura' && human === 'Tesoura') {
-
-        result = `Empate você escolheu ${human} e o computador escolheu ${computerMove}`;
+        score.ties += 1;
+        result = `Empate você escolheu ${human} e o computador escolheu ${computerMove}
+Placar Vitorias: ${score.wins}, Empates: ${score.ties}, Derrotas: ${score.loses}`;
 
       } else if (computerMove === 'Tesoura' && human === 'Papel') {
-
-        result = `Perdeu você escolheu ${human} e o computador escolheu ${computerMove}`;
+        score.loses += 1;
+        result = `Perdeu você escolheu ${human} e o computador escolheu ${computerMove}
+Placar Vitorias: ${score.wins}, Empates: ${score.ties}, Derrotas: ${score.loses}`;
 
       } else if (computerMove === 'Tesoura' && human === 'Pedra') {
-
-        result = `Ganhou você escolheu ${human} e o computador escolheu ${computerMove}`;
+        score.wins += 1;
+        result = `Ganhou você escolheu ${human} e o computador escolheu ${computerMove}
+Placar Vitorias: ${score.wins}, Empates: ${score.ties}, Derrotas: ${score.loses}`;
 
         ////////////////////////////////////////////////////////////////////////////////////////
-
-
-
       } else if (computerMove === 'Papel' && human === 'Papel') {
-
-        result = `Empate você escolheu ${human} e o computador escolheu ${computerMove}`;
+        score.ties += 1;
+        result = `Empate você escolheu ${human} e o computador escolheu ${computerMove}
+Placar Vitorias: ${score.wins}, Empates: ${score.ties}, Derrotas: ${score.loses}`;
       }
 
       else if (computerMove === 'Papel' && human === 'Pedra') {
-
-        result = `Perder você escolheu ${human} e o computador escolheu ${computerMove}`;
+        score.loses += 1;
+        result = `Perdeu você escolheu ${human} e o computador escolheu ${computerMove}
+Placar Vitorias: ${score.wins}, Empates: ${score.ties}, Derrotas: ${score.loses}`;
       }
 
       else if (computerMove === 'Papel' && human === 'Tesoura') {
-
-        result = `Ganhou você escolheu ${human} e o computador escolheu ${computerMove}`;
+        score.wins += 1;
+        result = `Ganhou você escolheu ${human} e o computador escolheu ${computerMove}
+Placar Vitorias: ${score.wins}, Empates: ${score.ties}, Derrotas: ${score.loses}`;
       }
 
+      localStorage.setItem('score', JSON.stringify(score));
       return alert(result);
+
+    }
+
+    function resetScore() {
+      
+      score.wins = 0;
+      score.loses = 0;
+      score.ties = 0;
+      localStorage.removeItem('score');
 
     }
   </script>
