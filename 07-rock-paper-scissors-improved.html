@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock Papers Scissors</title>
+</head>
+
+<body>
+  <p>Rock Papers Scissors</p>
+  <button onclick="
+  const humanMove = 'Pedra';
+  compareMoves (humanMove)">Pedra</button>
+
+  <button onclick="  
+  const humanMove = 'Papel';
+  compareMoves (humanMove)">
+
+    Papel</button>
+
+  <button onclick="
+  const humanMove = 'Tesoura'  
+  compareMoves (humanMove)
+    ">Tesoura</button>
+  <script>
+    function pickComputerMove() {
+
+      const randomNumber = Math.random();
+      let computerMove = '';
+
+      if (randomNumber >= 0 && randomNumber < 1 / 3) {
+        return 'Pedra';
+      } else if (randomNumber >= 1 / 3 && randomNumber < 2 / 3) {
+        return 'Papel';
+      } else {
+        return 'Tesoura';
+      }
+
+    }
+
+    function compareMoves(human) {
+
+      const computerMove = pickComputerMove();
+
+      if (computerMove === 'Pedra' && human === 'Pedra') {
+
+        result = `Empate você escolheu ${human} e o computador escolheu ${computerMove}`;
+
+      } else if (computerMove === 'Pedra' && human === 'Tesoura') {
+
+        result = `Perdeu você escolheu ${human} e o computador escolheu ${computerMove}`;
+
+      } else if (computerMove === 'Pedra' && human === 'Papel') {
+
+        result = `Ganhou você escolheu ${human} e o computador escolheu ${computerMove}`;
+        ///////////////////////////////////////////////////////////////////////////////////////////////
+
+
+      } else if (computerMove === 'Tesoura' && human === 'Tesoura') {
+
+        result = `Empate você escolheu ${human} e o computador escolheu ${computerMove}`;
+
+      } else if (computerMove === 'Tesoura' && human === 'Papel') {
+
+        result = `Perdeu você escolheu ${human} e o computador escolheu ${computerMove}`;
+
+      } else if (computerMove === 'Tesoura' && human === 'Pedra') {
+
+        result = `Ganhou você escolheu ${human} e o computador escolheu ${computerMove}`;
+
+        ////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+      } else if (computerMove === 'Papel' && human === 'Papel') {
+
+        result = `Empate você escolheu ${human} e o computador escolheu ${computerMove}`;
+      }
+
+      else if (computerMove === 'Papel' && human === 'Pedra') {
+
+        result = `Perder você escolheu ${human} e o computador escolheu ${computerMove}`;
+      }
+
+      else if (computerMove === 'Papel' && human === 'Tesoura') {
+
+        result = `Ganhou você escolheu ${human} e o computador escolheu ${computerMove}`;
+      }
+
+      return alert(result);
+
+    }
+  </script>
+</body>
+
+</html>
